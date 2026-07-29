@@ -138,6 +138,22 @@ The true performance on the unseen Canvas test set is not available locally.
 
 The project uses Python `3.12.0` and declares its dependencies in [`pyproject.toml`](pyproject.toml). The repository also includes [`uv.lock`](uv.lock) for reproducible dependency resolution.
 
+Before running the project, make sure `uv` is installed globally and available from your terminal.
+
+**macOS/Linux**
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**Windows PowerShell**
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+For alternative installation methods and troubleshooting, visit the [official uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
 From the repository root, run:
 
 ```bash
