@@ -1,4 +1,4 @@
-# Predicting Chatbot System Capacity
+# 🤖 Predicting Chatbot System Capacity
 
 Author: Nguyen Gia Khang
 
@@ -6,7 +6,7 @@ This project develops a supervised machine learning workflow for predicting `TAR
 
 The workflow covers data inspection, cleaning, exploratory data analysis, data preprocessing, regression model comparison, holdout evaluation, and prediction of an unseen test set.
 
-## Objectives
+## 🎯 Objectives
 
 - Explore relationships between chatbot capacity and operational, reliability, infrastructure, adoption, and efficiency indicators.
 - Make preprocessing decisions using training data while protecting the holdout data from leakage.
@@ -14,7 +14,7 @@ The workflow covers data inspection, cleaning, exploratory data analysis, data p
 - Evaluate model performance using R2, RMSE, and MAE.
 - Select a defensible final model and generate predictions for the unseen Canvas test set.
 
-## Dataset
+## 📊 Dataset
 
 The dataset contains numerical indicators describing chatbot systems across different countries and years.
 
@@ -35,7 +35,7 @@ The features describe several aspects of chatbot systems:
 
 The complete feature dictionary is available in [`inputs/README.md`](inputs/README.md).
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 .
@@ -59,15 +59,15 @@ The complete feature dictionary is available in [`inputs/README.md`](inputs/READ
     `-- preprocess_pipeline.pkl
 ```
 
-## Methodology
+## 🔬 Methodology
 
-### Data Cleaning
+### 🧹 Data Cleaning
 
 - Rows with missing values are removed because only a small number of records are incomplete.
 - Records with an invalid `Status` value outside the expected binary range of 0 and 1 are removed.
 - `RecordID` is excluded from model inputs because it is an identifier rather than a chatbot attribute.
 
-### Train-Holdout Separation
+### 🔒 Train-Holdout Separation
 
 The cleaned data is divided into training and holdout testing portions before EDA-driven preprocessing decisions and model training.
 
@@ -75,7 +75,7 @@ The cleaned data is divided into training and holdout testing portions before ED
 - The holdout testing data is reserved for evaluating trained models. It provides an estimate of true performance, indicates possible underfitting or overfitting, and helps assess whether the model can generalise.
 - Splitting first reduces the risk that patterns from the holdout data influence decisions made using the training data.
 
-### Exploratory Data Analysis
+### 📈 Exploratory Data Analysis
 
 The EDA uses several graph types to guide later modelling decisions:
 
@@ -86,7 +86,7 @@ The EDA uses several graph types to guide later modelling decisions:
 - Scatter plots examine predictor-target relationships and possible nonlinear patterns.
 - The correlation heatmap identifies target relationships and overlapping information among predictors.
 
-## Preprocessing
+## ⚙️ Preprocessing
 
 The saved preprocessing pipeline is available at [`pipelines/preprocess_pipeline.pkl`](pipelines/preprocess_pipeline.pkl).
 
@@ -101,7 +101,7 @@ The preprocessing decisions include:
 
 The linear, Elastic Net, and SVR workflows use the reusable preprocessing pipeline. The tree-based models use their tree-model input setup, with `CaseCount` excluded before training.
 
-## Models and Evaluation
+## 🧪 Models and Evaluation
 
 Five-fold shuffled cross-validation is used during training, with randomised hyperparameter search applied to tunable models. Each trained model is then evaluated on the separate 20% holdout set.
 
@@ -109,7 +109,7 @@ Five-fold shuffled cross-validation is used during training, with randomised hyp
 - **RMSE** measures prediction error while penalising larger errors more heavily; lower values are better.
 - **MAE** measures the average absolute prediction error in target units; lower values are better.
 
-### Holdout Results
+### 🏆 Holdout Results
 
 | Model | R2 | RMSE | MAE |
 |---|---:|---:|---:|
@@ -121,7 +121,7 @@ Five-fold shuffled cross-validation is used during training, with randomised hyp
 | Elastic Net (degree = 2) | 0.8681 | 3.3510 | 2.4451 |
 | Linear Regression | 0.7900 | 4.2281 | 3.3631 |
 
-## Final Model and Prediction Output
+## 🚀 Final Model and Prediction Output
 
 XGBoost achieves the highest holdout performance by a very small margin. Random Forest is selected for the final submission because it performs almost identically, handles nonlinear relationships and feature interactions well, is easier to interpret, and is the model used by the final prediction workflow.
 
@@ -134,7 +134,7 @@ The selected model predicts the unseen records in `inputs/test.csv`. The generat
 
 The true performance on the unseen Canvas test set is not available locally.
 
-## Installation and Usage
+## 🛠️ Installation and Usage
 
 The project uses Python `3.12.0` and declares its dependencies in [`pyproject.toml`](pyproject.toml). The repository also includes [`uv.lock`](uv.lock) for reproducible dependency resolution.
 
@@ -147,16 +147,9 @@ uv run jupyter notebook notebook.ipynb
 
 Execute the notebook cells in order to reproduce data cleaning, EDA, preprocessing, model training, holdout evaluation, and final prediction generation. The notebook uses relative paths, so it should be opened from the project root.
 
-## Limitations
+## ⚠️ Limitations
 
 - Holdout results are based on one fixed random split, although five-fold cross-validation is also used during training.
 - The final Canvas test-set score cannot be calculated because the unseen target values are unavailable.
 - Some feature-removal decisions depend on correlations and VIF values observed in this dataset.
 - Unusual and extreme values may affect how well the selected model generalises to new chatbot systems.
-
-## Supporting Files
-
-- [Notebook](notebook.ipynb): complete analysis and modelling workflow.
-- [Input feature descriptions](inputs/README.md): data dictionary for the dataset columns.
-- [Preprocessing pipeline](pipelines/preprocess_pipeline.pkl): saved reusable preprocessing object.
-- [Saved models](models/): trained regression model artifacts.
