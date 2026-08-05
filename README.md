@@ -18,10 +18,10 @@ The workflow covers data inspection, cleaning, exploratory data analysis, data p
 
 The dataset contains numerical indicators describing chatbot systems across different countries and years.
 
-- `inputs/train.csv`: 2,071 rows and 26 columns, including `TARGET_Capacity`.
+- `datasets/train.csv`: 2,071 rows and 26 columns, including `TARGET_Capacity`.
 - Cleaned modelling data: 2,060 rows and 25 columns after removing incomplete rows, an invalid status record, and the identifier column.
 - Holdout split: 1,648 training rows and 412 testing rows using `random_state=42`.
-- `inputs/test.csv`: 867 unseen records without `TARGET_Capacity`.
+- `datasets/test.csv`: 867 unseen records without `TARGET_Capacity`.
 
 The features describe several aspects of chatbot systems:
 
@@ -33,7 +33,7 @@ The features describe several aspects of chatbot systems:
 - Funding and dataset diversity
 - Country, release year, and update status
 
-The complete feature dictionary is available in [`inputs/README.md`](inputs/README.md).
+The complete feature dictionary is available in [`datasets/README.md`](datasets/README.md).
 
 ## 📁 Repository Structure
 
@@ -43,7 +43,7 @@ The complete feature dictionary is available in [`inputs/README.md`](inputs/READ
 |-- pyproject.toml
 |-- uv.lock
 |-- chatbot.png
-|-- inputs/
+|-- datasets/
 |   |-- train.csv
 |   |-- test.csv
 |   `-- s4034066_predictions.csv
@@ -125,7 +125,7 @@ Five-fold shuffled cross-validation is used during training, with randomised hyp
 
 XGBoost achieves the highest holdout performance by a very small margin. Random Forest is selected for the final submission because it performs almost identically, handles nonlinear relationships and feature interactions well, is easier to interpret, and is the model used by the final prediction workflow.
 
-The selected model predicts the unseen records in `inputs/test.csv`. The generated submission file is [`inputs/s4034066_predictions.csv`](inputs/s4034066_predictions.csv) and contains:
+The selected model predicts the unseen records in `datasets/test.csv`. The generated submission file is [`datasets/s4034066_predictions.csv`](datasets/s4034066_predictions.csv) and contains:
 
 | Column | Description |
 |---|---|
